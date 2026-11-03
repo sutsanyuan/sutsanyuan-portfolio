@@ -12,6 +12,14 @@ const Projects = () => {
             demo: "https://competitor-ads-intelligence-theta.vercel.app",
         },
         {
+            title: "Taiwan Hidden Gems",
+            description:
+                "A trilingual (Chinese, English, Spanish) travel guide to 255 hand-picked sights and restaurants across Taiwan, built for friends visiting from Europe. Features category and region filters, an interactive map, and statically generated pages for every place in every language.",
+            tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MapLibre", "i18n"],
+            github: "https://github.com/sutsanyuan/taiwan-guide",
+            demo: "https://taiwan-guide-rho.vercel.app/",
+        },
+        {
             title: "3D Pokemon Card",
             description:
                 "An interactive 3D Pokémon-style card featuring smooth GSAP flip animations, dynamic texture swapping, and crystal-clear high-res texture rendering via Three.js.",
