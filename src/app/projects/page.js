@@ -4,6 +4,14 @@ import Link from "next/link";
 const Projects = () => {
     const projects = [
         {
+            title: "MEOW!DEA — Weekly Meal Planner",
+            description:
+                "A meal-planning app built for a real user, from UX research to launch. It plans four dinners a week from 209 recipes following her rules, lets her adjust portions and swap dishes, and merges everything into one shopping list. Built with TDD, PR-based code review and CI.",
+            tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Vitest", "UX Design"],
+            github: "https://github.com/sutsanyuan/zhuyi",
+            demo: "https://zhuyi-rho.vercel.app",
+        },
+        {
             title: "AdScope: Competitor Ads Intelligence",
             description:
                 "A competitor ad research tool: a Chrome extension (Manifest V3) that clips ads from Meta Ad Library with auto-filled details and compressed screenshots, plus a React dashboard for browsing and organizing them, sharing one Supabase backend.",
