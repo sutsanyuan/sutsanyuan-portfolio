@@ -175,6 +175,36 @@ export default async function CaseStudyPage({ params }) {
                     ))}
                 </ol>
             </section>
+            {/* ===== Outcome & Reflection ===== */}
+            <section className="space-y-6">
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+                    Outcome &amp; Reflection
+                </h2>
+
+                <p className="text-gray-700 leading-relaxed">{study.outcome}</p>
+
+                {/* 學到的事：h3 是小節標題，底下每一條用 h4（層級再往下一層） */}
+                <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-gray-900">What I learned</h3>
+                    <ul className="space-y-4 list-none p-0 m-0">
+                        {study.learnings.map((item) => (
+                            // 左邊藍色細線，跟 Problem 的引言呼應，但比較細、比較低調
+                            <li key={item.title} className="border-l-2 border-blue-200 pl-4 space-y-1">
+                                <h4 className="font-semibold text-gray-900">{item.title}</h4>
+                                <p className="text-sm text-gray-700 leading-relaxed">{item.detail}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                {/* 重做會改什麼：用淡藍底色框起來，當作整頁的收尾重點 */}
+                <div className="p-5 bg-blue-50 rounded-xl space-y-2">
+                    <h3 className="text-lg font-semibold text-gray-900">
+                        What I&apos;d do differently
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed">{study.nextTime}</p>
+                </div>
+            </section>
         </main>
     );
 }

@@ -69,5 +69,24 @@ export const caseStudies = {
                 detail: "One feature per branch. GitHub Actions runs type checking, lint and tests on every PR before it can be merged.",
             },
         ],
+        // ===== Outcome & Reflection =====
+        outcome:
+            "Shipped to production on Vercel. After launch, Sherry took over the codebase and keeps extending it with her own AI tools.",
+        learnings: [
+            {
+                title: "Where code belongs",
+                detail: "Server vs. client components, Server Actions, environment variables and Row Level Security were all new to me. Splitting the app into lib/, actions, pages and components taught me to ask \"where should this run, and who is allowed to do it?\" before writing code.",
+            },
+            {
+                title: "Building for one user vs. many",
+                detail: "Sherry had very specific rules. I kept them as configurable options instead of hard-coding them, so the app could still work for someone else.",
+            },
+            {
+                title: "Scope is a design decision",
+                detail: "I spent time debating a paid AI feature before the core flow was done, and it delayed the launch.",
+            },
+        ],
+        nextTime:
+            "Write down the MVP and a \"not in this version\" list before building, so ideas like the paid AI feature wait until the core flow ships.",
     },
 };
