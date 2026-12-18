@@ -1,5 +1,6 @@
 import { caseStudies } from "@/data/caseStudies";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 export default async function CaseStudyPage({ params }) {
     const { slug } = await params;
@@ -85,6 +86,40 @@ export default async function CaseStudyPage({ params }) {
                                 {item.label}
                             </h3>
                             <p className="text-sm text-gray-700 leading-relaxed">{item.detail}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            {/* ===== Key Features ===== */}
+            <section className="space-y-8">
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">Key Features</h2>
+
+                {/* space-y-12：每個功能之間拉開，讓讀者一次只看一組「文字＋截圖」 */}
+                <ul className="space-y-12 list-none p-0 m-0">
+                    {/* .map 的第二個參數 index 是第幾筆（0, 1, 2…），用來做左右交錯 */}
+                    {study.features.map((item, index) => (
+                        <li
+                            key={item.title}
+                            className="grid gap-6 sm:grid-cols-2 items-center">
+                            {/* 文字區 */}
+                            <div className="space-y-2">
+                                <h3 className="text-lg font-semibold text-gray-900">{item.title}</h3>
+                                <p className="text-gray-700 leading-relaxed">{item.detail}</p>
+                            </div>
+
+                            {/* 截圖區：index 是奇數（1, 3…）時用 sm:order-first 把圖移到左邊，形成交錯排版 */}
+                            <div className={index % 2 === 1 ? "sm:order-first" : ""}>
+                                <Image
+                                    src={item.image}
+                                    alt={item.title}
+                                    width={540}
+                                    height={1097}
+                                    // sizes：告訴瀏覽器圖片實際顯示多寬，Next 才會下載適當大小的檔案
+                                    sizes="240px"
+                                    // 手機截圖很高，用 max-w 限制寬度；mx-auto 置中；外框和陰影讓它像一支手機
+                                    className="w-full max-w-60 mx-auto rounded-2xl border border-gray-200 shadow-md"
+                                />
+                            </div>
                         </li>
                     ))}
                 </ul>

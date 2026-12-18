@@ -17,11 +17,28 @@ export const caseStudies = {
             },
             {
                 label: "UI Design",
-                detail: "Designed the screens in Figma and turned them into Tailwind design tokens.",
+                detail: "Created the wireframes and first prototype in Figma, refined the final UI together with Sherry, then turned it into Tailwind design tokens with dark mode support.",
             },
             {
                 label: "Development",
                 detail: "Built the app end to end with Next.js, Supabase and TypeScript, with unit tests and CI on every pull request.",
+            },
+        ],
+        features: [
+            {
+                title: "Plans the week",
+                detail: "Picks a main and a vegetable dish for each day from 209 home recipes, following Sherry's rules: in season, no repeats, no ingredients she won't eat.",
+                image: "/images/case-studies/meowidea/home.png",
+            },
+            {
+                title: "Adjusts portions and swaps dishes",
+                detail: "Each day can be cooked for four, for two, or skipped. Tap ⇄ on any dish to get three alternatives that still follow the rules.",
+                image: "/images/case-studies/meowidea/plan.png",
+            },
+            {
+                title: "Builds one shopping list",
+                detail: "Merges the same ingredient across days, groups items by store section, leaves out pantry staples, and lets her tick items off in the store.",
+                image: "/images/case-studies/meowidea/shopping.png",
             },
         ],
     },
