@@ -97,31 +97,52 @@ export default async function CaseStudyPage({ params }) {
                 {/* space-y-12：每個功能之間拉開，讓讀者一次只看一組「文字＋截圖」 */}
                 <ul className="space-y-12 list-none p-0 m-0">
                     {/* .map 的第二個參數 index 是第幾筆（0, 1, 2…），用來做左右交錯 */}
-                    {study.features.map((item, index) => (
-                        <li
-                            key={item.title}
-                            className="grid gap-6 sm:grid-cols-2 items-center">
-                            {/* 文字區 */}
-                            <div className="space-y-2">
-                                <h3 className="text-lg font-semibold text-gray-900">{item.title}</h3>
-                                <p className="text-gray-700 leading-relaxed">{item.detail}</p>
-                            </div>
+                    {study.features.map((item, index) => {
+                        // 寬大於高 → 橫圖（桌面截圖）；否則是直圖（手機截圖）
+                        // 這裡要先算一個變數，所以 => 後面改用 { }，並且要自己寫 return
+                        const isLandscape = item.width > item.height;
 
-                            {/* 截圖區：index 是奇數（1, 3…）時用 sm:order-first 把圖移到左邊，形成交錯排版 */}
-                            <div className={index % 2 === 1 ? "sm:order-first" : ""}>
-                                <Image
-                                    src={item.image}
-                                    alt={item.title}
-                                    width={540}
-                                    height={1097}
-                                    // sizes：告訴瀏覽器圖片實際顯示多寬，Next 才會下載適當大小的檔案
-                                    sizes="240px"
-                                    // 手機截圖很高，用 max-w 限制寬度；mx-auto 置中；外框和陰影讓它像一支手機
-                                    className="w-full max-w-60 mx-auto rounded-2xl border border-gray-200 shadow-md"
-                                />
-                            </div>
-                        </li>
-                    ))}
+                        return (
+                            <li
+                                key={item.title}
+                                // 橫圖：文字在上、圖在下，單欄撐滿；直圖：大螢幕兩欄並排
+                                className={
+                                    isLandscape
+                                        ? "space-y-4"
+                                        : "grid gap-6 sm:grid-cols-2 items-center"
+                                }>
+                                {/* 文字區 */}
+                                <div className="space-y-2">
+                                    <h3 className="text-lg font-semibold text-gray-900">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-gray-700 leading-relaxed">{item.detail}</p>
+                                </div>
+
+                                {/* 截圖區：只有直圖要左右交錯，奇數筆用 sm:order-first 把圖移到左邊 */}
+                                <div
+                                    className={
+                                        !isLandscape && index % 2 === 1 ? "sm:order-first" : ""
+                                    }>
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        // 寬高改從資料讀，每張圖都能用自己的原始比例
+                                        width={item.width}
+                                        height={item.height}
+                                        // sizes：告訴瀏覽器圖片實際顯示多寬，Next 才會下載適當大小的檔案
+                                        // 橫圖最寬約等於 max-w-3xl 的內容寬（768px）
+                                        sizes={isLandscape ? "(min-width: 768px) 768px, 100vw" : "240px"}
+                                        className={
+                                            isLandscape
+                                                ? "w-full rounded-xl border border-gray-200 shadow-md"
+                                                : "w-full max-w-60 mx-auto rounded-2xl border border-gray-200 shadow-md"
+                                        }
+                                    />
+                                </div>
+                            </li>
+                        );
+                    })}
                 </ul>
             </section>
         </main>
