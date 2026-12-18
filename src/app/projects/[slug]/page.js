@@ -51,6 +51,21 @@ export default async function CaseStudyPage({ params }) {
                     </a>
                 </div>
             </header>
+            {/* ===== The Problem ===== */}
+            {/* space-y-4：區塊內的元素之間留 1rem 間距（比 Hero 的 space-y-6 緊一點，因為內容較少） */}
+            <section className="space-y-4">
+                {/* h2 字級介於 h1（4xl/5xl）和內文（base/lg）之間，形成清楚的層級 */}
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">The Problem</h2>
+
+                {/* leading-relaxed：行高拉高，長段落比較好讀 */}
+                <p className="text-gray-700 leading-relaxed">{study.problem}</p>
+
+                {/* 引言：左邊一條粗線＋斜體＋稍大字，讓讀者一眼看出「這是使用者原話」 */}
+                <blockquote className="border-l-4 border-blue-500 pl-4 py-1 text-lg italic text-gray-900">
+                    &ldquo;{study.quote}&rdquo;
+                    <footer className="mt-2 text-sm not-italic text-gray-500">— Sherry, user interview</footer>
+                </blockquote>
+            </section>
         </main>
     );
 }
