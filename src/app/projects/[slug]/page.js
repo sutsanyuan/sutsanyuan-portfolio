@@ -63,8 +63,31 @@ export default async function CaseStudyPage({ params }) {
                 {/* 引言：左邊一條粗線＋斜體＋稍大字，讓讀者一眼看出「這是使用者原話」 */}
                 <blockquote className="border-l-4 border-blue-500 pl-4 py-1 text-lg italic text-gray-900">
                     &ldquo;{study.quote}&rdquo;
-                    <footer className="mt-2 text-sm not-italic text-gray-500">— Sherry, user interview</footer>
+                    <footer className="mt-2 text-sm not-italic text-gray-500">
+                        — Sherry, user interview
+                    </footer>
                 </blockquote>
+            </section>
+            {/* ===== My Role ===== */}
+            <section className="space-y-4">
+                {/* 和 The Problem 的 h2 用同一組 class，所有區塊標題才會長得一樣 */}
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">My Role</h2>
+
+                {/* grid：手機一欄、sm 以上三欄並排；gap-4 是卡片之間的間距 */}
+                <ul className="grid gap-4 sm:grid-cols-3 list-none p-0 m-0">
+                    {study.role.map((item) => (
+                        // key：React 用它分辨清單裡每一筆，.map 出來的最外層元素一定要有
+                        <li
+                            key={item.label}
+                            className="p-5 bg-white border border-gray-200 rounded-xl space-y-2">
+                            {/* h3 用小字＋藍色＋大寫，當作卡片的「標籤」，不會跟 h2 搶視覺 */}
+                            <h3 className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
+                                {item.label}
+                            </h3>
+                            <p className="text-sm text-gray-700 leading-relaxed">{item.detail}</p>
+                        </li>
+                    ))}
+                </ul>
             </section>
         </main>
     );
