@@ -47,5 +47,27 @@ export const caseStudies = {
                 height: 1097,
             },
         ],
+        decisions: [
+            {
+                title: "Business rules as pure functions",
+                detail: "All planning, season, week and shopping logic lives in lib/ with no UI or database code. Randomness is passed in as a parameter, so 'random' picks become predictable in tests. 36 unit tests cover these rules.",
+            },
+            {
+                title: "Security in the database, not the app",
+                detail: "Row Level Security policies (auth.uid() = user_id) make sure users can never read each other's menus, even if a query forgets to filter.",
+            },
+            {
+                title: "Read with links, write with forms",
+                detail: "Browsing, like viewing swap candidates, is plain navigation. Anything that changes data goes through a Server Action, which keeps client-side JavaScript small.",
+            },
+            {
+                title: "Design tokens from Figma",
+                detail: "Figma variables became semantic CSS variables (ink, surface, line…) mapped into Tailwind, so dark mode is one media query instead of a second set of classes.",
+            },
+            {
+                title: "Every change through a pull request",
+                detail: "One feature per branch. GitHub Actions runs type checking, lint and tests on every PR before it can be merged.",
+            },
+        ],
     },
 };

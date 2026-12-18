@@ -132,7 +132,11 @@ export default async function CaseStudyPage({ params }) {
                                         height={item.height}
                                         // sizes：告訴瀏覽器圖片實際顯示多寬，Next 才會下載適當大小的檔案
                                         // 橫圖最寬約等於 max-w-3xl 的內容寬（768px）
-                                        sizes={isLandscape ? "(min-width: 768px) 768px, 100vw" : "240px"}
+                                        sizes={
+                                            isLandscape
+                                                ? "(min-width: 768px) 768px, 100vw"
+                                                : "240px"
+                                        }
                                         className={
                                             isLandscape
                                                 ? "w-full rounded-xl border border-gray-200 shadow-md"
@@ -144,6 +148,32 @@ export default async function CaseStudyPage({ params }) {
                         );
                     })}
                 </ul>
+            </section>
+            {/* ===== Technical Decisions ===== */}
+            <section className="space-y-4">
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+                    Technical Decisions
+                </h2>
+
+                {/* divide-y：在每個 li 之間畫一條分隔線，不用自己一個個加 border */}
+                <ol className="divide-y divide-gray-200 list-none p-0 m-0">
+                    {study.decisions.map((item, index) => (
+                        // flex：左邊編號、右邊文字並排；py-5 讓每條上下有呼吸空間
+                        <li key={item.title} className="flex gap-5 py-5">
+                            {/* 編號：index 從 0 開始所以 +1；padStart(2, "0") 把 1 補成 01 */}
+                            {/* font-mono＋tabular-nums 讓數字等寬，01～05 會對齊 */}
+                            <span className="font-mono tabular-nums text-sm font-semibold text-blue-600 pt-0.5">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <div className="space-y-1">
+                                <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                                <p className="text-sm text-gray-700 leading-relaxed">
+                                    {item.detail}
+                                </p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </section>
         </main>
     );
