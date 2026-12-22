@@ -22,9 +22,9 @@ const Projects = () => {
             </section>
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold">Mini Projects</h2>
-                <div className="grid gap-8 sm:grid-cols-2">
+                <div className="grid gap-8 lg:grid-cols-3 sm:grid-cols-2">
                     {miniProjects.map((project) => (
-                        <ProjectCard key={project.title} project={project} />
+                        <ProjectCard key={project.title} project={project} compact />
                     ))}
                 </div>
             </section>

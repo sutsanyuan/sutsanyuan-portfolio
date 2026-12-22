@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ProjectCard({ project, wide = false }) {
+export default function ProjectCard({ project, wide = false, compact = false }) {
     return (
         <article
             className={`overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col justify-between ${
@@ -18,14 +18,18 @@ export default function ProjectCard({ project, wide = false }) {
                         alt={`${project.title} preview`}
                         fill
                         sizes="(min-width:1024px) 448px, (min-width:640px) 50vw, 100vw"
-                        className={` ${wide ? "object-cover sm:object-contain" : "object-cover"}`}
+                        className={wide ? "object-cover sm:object-contain" : "object-cover"}
                     />
                 </div>
             )}
-            <div className="p-6 flex flex-col flex-1 justify-between space-y-6">
+            <div className={`flex flex-col flex-1 justify-between space-y-6 ${compact ? "p-5" : "p-6"}`}>
                 <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-gray-900">{project.title}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">{project.description}</p>
+                    <h3 className={`font-bold text-gray-900 ${compact ? "text-base" : "text-xl"}`}>
+                        {project.title}
+                    </h3>
+                    <p className={`text-gray-600 text-sm leading-relaxed ${compact ? "line-clamp-3" : ""}`}>
+                        {project.description}
+                    </p>
                     <ul className="flex flex-wrap gap-2 pt-2 list-none p-0 m-0">
                         {project.tags.map((tag, i) => (
                             <li
