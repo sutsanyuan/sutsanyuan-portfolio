@@ -15,8 +15,8 @@ const Projects = () => {
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold">Featured Projects</h2>
                 <div className="grid gap-8 sm:grid-cols-2">
-                    {featuredProjects.map((project) => (
-                        <ProjectCard key={project.title} project={project} />
+                    {featuredProjects.map((project, index) => (
+                        <ProjectCard key={project.title} project={project} wide={index === 0} />
                     ))}
                 </div>
             </section>

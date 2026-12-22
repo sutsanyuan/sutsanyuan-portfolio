@@ -1,17 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, wide = false }) {
     return (
-        <article className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col justify-between ">
+        <article
+            className={`overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col justify-between ${
+                wide ? "sm:col-span-2 sm:flex-row" : ""
+            }`}>
             {project.image && (
-                <div className="relative aspect-[1200/630]">
+                <div
+                    style={{ "--image-bg": project.imageBg }}
+                    className={`relative aspect-[1200/630] ${
+                        wide ? "sm:w-1/2 sm:shrink-0 sm:aspect-auto sm:bg-(--image-bg)" : ""
+                    }`}>
                     <Image
                         src={project.image}
                         alt={`${project.title} preview`}
                         fill
                         sizes="(min-width:1024px) 448px, (min-width:640px) 50vw, 100vw"
-                        className="object-cover"
+                        className={` ${wide ? "object-cover sm:object-contain" : "object-cover"}`}
                     />
                 </div>
             )}

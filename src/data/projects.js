@@ -10,6 +10,7 @@ export const projects = [
         demo: "https://zhuyi-rho.vercel.app",
         featured: true,
         image: "/images/projects/meowdea.png",
+        imageBg: "#f2f2f2",
         // slug：有寫 case study 的專案才加，值要跟 caseStudies.js 裡的 key 一樣
         slug: "meowidea",
     },
