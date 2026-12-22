@@ -9,6 +9,7 @@ export const projects = [
         github: "https://github.com/sutsanyuan/zhuyi",
         demo: "https://zhuyi-rho.vercel.app",
         featured: true,
+        image: "/images/projects/meowdea.png",
         // slug：有寫 case study 的專案才加，值要跟 caseStudies.js 裡的 key 一樣
         slug: "meowidea",
     },
@@ -19,6 +20,7 @@ export const projects = [
         tags: ["React", "Chrome Extension", "Supabase", "Vite", "Tailwind CSS"],
         github: "https://github.com/sutsanyuan/competitor-ads-intelligence",
         demo: "https://competitor-ads-intelligence-theta.vercel.app",
+        image: "/images/projects/adscope.png",
         featured: true,
     },
     {
@@ -28,6 +30,7 @@ export const projects = [
         tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MapLibre", "i18n"],
         github: "https://github.com/sutsanyuan/taiwan-guide",
         demo: "https://taiwan-guide-rho.vercel.app/",
+        image: "/images/projects/taiwan-gems.png",
         featured: true,
     },
     {
