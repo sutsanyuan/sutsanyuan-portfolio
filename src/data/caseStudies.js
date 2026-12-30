@@ -25,6 +25,9 @@ export const caseStudies = {
                 detail: "Built the app end to end with Next.js, Supabase and TypeScript, with unit tests and CI on every pull request.",
             },
         ],
+        research: {
+            intro: "I mapped Sherry's week from Sunday planning to the next day's lunchbox. Deciding the menu was the lowest point of the week: 30–60 minutes, and she had to explain the same preferences every time. Each pain point became a rule in the app.",
+        },
         features: [
             {
                 title: "Plans the week",

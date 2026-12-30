@@ -91,6 +91,15 @@ export default async function CaseStudyPage({ params }) {
                     ))}
                 </ul>
             </section>
+            {/* ===== From Research to Code ===== */}
+            {study.research && (
+                <section className="space-y-6">
+                    <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+                        From Research to Code
+                    </h2>
+                    <p className="text-gray-700 leading-relaxed">{study.research.intro}</p>
+                </section>
+            )}
             {/* ===== Key Features ===== */}
             <section className="space-y-8">
                 <h2 className="text-2xl font-bold tracking-tight text-gray-900">Key Features</h2>
