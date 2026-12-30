@@ -27,7 +27,22 @@ export const caseStudies = {
         ],
         research: {
             intro: "I mapped Sherry's week from Sunday planning to the next day's lunchbox. Deciding the menu was the lowest point of the week: 30–60 minutes, and she had to explain the same preferences every time. Each pain point became a rule in the app.",
+            images: [
+                {
+                    src: "/images/case-studies/meowidea/persona.png",
+                    alt: "Persona of Sherry: lifestyle, goals, constraints and ingredients she won't eat",
+                    width: 1280,
+                    height: 1411,
+                },
+                {
+                    src: "/images/case-studies/meowidea/journey-map.png",
+                    alt: "Weekly journey map from planning on Sunday to eating the lunchbox, with emotion scores",
+                    width: 1880,
+                    height: 1009,
+                },
+            ],
         },
+
         features: [
             {
                 title: "Plans the week",

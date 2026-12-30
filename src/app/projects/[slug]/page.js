@@ -98,6 +98,22 @@ export default async function CaseStudyPage({ params }) {
                         From Research to Code
                     </h2>
                     <p className="text-gray-700 leading-relaxed">{study.research.intro}</p>
+
+                    {/* 研究圖片：陣列裡有幾張，就顯示幾張 */}
+
+                    <div className="space-y-4">
+                        {study.research.images.map((img) => (
+                            <Image
+                                key={img.src}
+                                src={img.src}
+                                alt={img.alt}
+                                width={img.width}
+                                height={img.height}
+                                sizes="(min-width: 768px) 768px, 100vw"
+                                className="w-full rounded-xl border border-gray-200"
+                            />
+                        ))}
+                    </div>
                 </section>
             )}
             {/* ===== Key Features ===== */}
