@@ -129,6 +129,20 @@ export const caseStudies = {
                 detail: "One feature per branch. GitHub Actions runs type checking, lint and tests on every PR before it can be merged.",
             },
         ],
+        challenges: [
+            {
+                title: "The first production build failed",
+                detail: "Everything worked locally, but the Vercel build stopped with hundreds of “module not found” errors from Noto Sans TC. A Traditional Chinese font is split into hundreds of subset files, and the Turbopack production build couldn't resolve them. I switched production builds to webpack, kept Turbopack for local development, and confirmed the fix with a local next build before redeploying.",
+            },
+            {
+                title: "A green build that still wouldn't go live",
+                detail: "The next build finished, but Vercel refused to deploy it. The reason was at the very end of the log: the Next.js version I started with had a known security vulnerability (CVE-2025-66478). I upgraded to the patched 15.5.29, which stays within the same minor version, then ran the tests and the build again.",
+            },
+            {
+                title: "A login wall in front of a portfolio project",
+                detail: "Email sign-in kept each user's data private, but it also meant recruiters had to sign up to see anything. I added a guest demo with Supabase anonymous sign-in. Each visitor gets a temporary account with its own user id, so the existing Row Level Security rules work without a single SQL change.",
+            },
+        ],
         // ===== Outcome & Reflection =====
         outcome:
             "Shipped to production on Vercel. After launch, Sherry took over the codebase and keeps extending it with her own AI tools.",

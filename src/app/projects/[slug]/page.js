@@ -230,6 +230,26 @@ export default async function CaseStudyPage({ params }) {
                     ))}
                 </ol>
             </section>
+            {/* ===== Problems I Hit ===== */}
+            {study.challenges && (
+                <section className="space-y-4">
+                    <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+                        Problems I Hit
+                    </h2>
+                    <ul className="space-y-4 list-none p-0 m-0">
+                        {study.challenges.map((item) => (
+                            <li
+                                key={item.title}
+                                className="p-5 bg-white border border-gray-200 rounded-xl space-y-2">
+                                <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                                <p className="text-sm text-gray-700 leading-relaxed">
+                                    {item.detail}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
             {/* ===== Outcome & Reflection ===== */}
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold tracking-tight text-gray-900">
