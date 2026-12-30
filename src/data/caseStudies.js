@@ -41,6 +41,39 @@ export const caseStudies = {
                     height: 1009,
                 },
             ],
+            findings: [
+                {
+                    finding:
+                        "Planning took 30–60 minutes every Sunday, explaining the same preferences to ChatGPT again.",
+                    build: "One tap plans the week from 209 recipes. Her rules (a main and a vegetable each day, in season, no repeats) live in tested code.",
+                },
+                {
+                    finding: "She cooks four nights a week: Sunday, Monday, Tuesday and Thursday.",
+                    build: "The planner fills exactly those four days, each with a portion switch: four, two or skip.",
+                },
+                {
+                    finding:
+                        "Plans change. A dinner out means the list and the menu no longer match.",
+                    build: "Any day can be set to skip, and its ingredients drop out of the shopping list.",
+                },
+                {
+                    finding:
+                        "She shops stall by stall at a traditional market, and her list wasn't grouped.",
+                    build: "The list is grouped by store section, and the same ingredient is merged across days.",
+                },
+                {
+                    finding: "She portions and freezes meat as soon as she gets home.",
+                    build: "Meat and seafood for Thursday are marked to freeze.",
+                },
+                {
+                    finding: "Soy sauce, salt and other staples are always in the kitchen.",
+                    build: "Pantry staples are left out of the shopping list.",
+                },
+                {
+                    finding: "“I don't need the instructions.” She only wants the result.",
+                    build: "Dish cards show the name and key ingredients, no recipe steps.",
+                },
+            ],
         },
 
         features: [

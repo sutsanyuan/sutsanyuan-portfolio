@@ -114,6 +114,21 @@ export default async function CaseStudyPage({ params }) {
                             />
                         ))}
                     </div>
+                    {/* 發現 → 做成什麼：電腦左右兩欄，手機上下排列 */}
+                    <ul className="divide-y divide-gray-200 border-y border-gray-200 list-none p-0 m-0">
+                        {study.research.findings.map((row) => (
+                            <li
+                                key={row.finding}
+                                className="grid gap-2 py-4 sm:grid-cols-2 sm:gap-6">
+                                <p className="text-sm text-gray-500 leading-relaxed">
+                                    {row.finding}
+                                </p>
+                                <p className="text-sm text-gray-900 leading-relaxed">
+                                    → {row.build}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
                 </section>
             )}
             {/* ===== Key Features ===== */}
