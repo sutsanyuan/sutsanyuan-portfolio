@@ -7,6 +7,7 @@ export const caseStudies = {
         tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Vitest", "UX Design"],
         demo: "https://zhuyi-rho.vercel.app",
         github: "https://github.com/sutsanyuan/zhuyi",
+        demoNote: "No sign-up needed: tap 「免登入試用 Demo」 on the login page.",
         problem:
             "Sherry cooks dinner four nights a week and packs the leftovers as next-day lunchboxes. Every Sunday she spent 30–60 minutes going back and forth with ChatGPT just to settle the menu. It had to fit her rules: under 40 minutes per meal, no dish repeated within two weeks, and a long list of ingredients she won't eat. Then she turned it into a shopping list by hand.",
         quote: "The most annoying part is deciding what to cook.",
@@ -75,7 +76,7 @@ export const caseStudies = {
         learnings: [
             {
                 title: "Where code belongs",
-                detail: "Server vs. client components, Server Actions, environment variables and Row Level Security were all new to me. Splitting the app into lib/, actions, pages and components taught me to ask \"where should this run, and who is allowed to do it?\" before writing code.",
+                detail: 'Server vs. client components, Server Actions, environment variables and Row Level Security were all new to me. Splitting the app into lib/, actions, pages and components taught me to ask "where should this run, and who is allowed to do it?" before writing code.',
             },
             {
                 title: "Building for one user vs. many",
@@ -87,6 +88,6 @@ export const caseStudies = {
             },
         ],
         nextTime:
-            "Write down the MVP and a \"not in this version\" list before building, so ideas like the paid AI feature wait until the core flow ships.",
+            'Write down the MVP and a "not in this version" list before building, so ideas like the paid AI feature wait until the core flow ships.',
     },
 };

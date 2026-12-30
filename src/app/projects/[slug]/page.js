@@ -51,6 +51,7 @@ export default async function CaseStudyPage({ params }) {
                         GitHub →
                     </a>
                 </div>
+                {study.demoNote && <p className="text-sm text-gray-500">{study.demoNote}</p>}
             </header>
             {/* ===== The Problem ===== */}
             {/* space-y-4：區塊內的元素之間留 1rem 間距（比 Hero 的 space-y-6 緊一點，因為內容較少） */}
@@ -189,9 +190,13 @@ export default async function CaseStudyPage({ params }) {
                     <ul className="space-y-4 list-none p-0 m-0">
                         {study.learnings.map((item) => (
                             // 左邊藍色細線，跟 Problem 的引言呼應，但比較細、比較低調
-                            <li key={item.title} className="border-l-2 border-blue-200 pl-4 space-y-1">
+                            <li
+                                key={item.title}
+                                className="border-l-2 border-blue-200 pl-4 space-y-1">
                                 <h4 className="font-semibold text-gray-900">{item.title}</h4>
-                                <p className="text-sm text-gray-700 leading-relaxed">{item.detail}</p>
+                                <p className="text-sm text-gray-700 leading-relaxed">
+                                    {item.detail}
+                                </p>
                             </li>
                         ))}
                     </ul>
