@@ -145,7 +145,7 @@ export const caseStudies = {
         ],
         // ===== Outcome & Reflection =====
         outcome:
-            "Shipped to production on Vercel. After launch, Sherry took over the codebase and keeps extending it with her own AI tools.",
+            "Live on Vercel, with a one-click guest demo so anyone can try it without an email. Built across 18 pull requests, with 36 unit tests and CI on every change.",
         learnings: [
             {
                 title: "Where code belongs",
@@ -158,6 +158,10 @@ export const caseStudies = {
             {
                 title: "Scope is a design decision",
                 detail: "I spent time debating a paid AI feature before the core flow was done, and it delayed the launch.",
+            },
+            {
+                title: "Working with AI",
+                detail: "I used Claude as a pair programmer. It drafted much of the code and explained new concepts; I wrote core rules like the dish filters myself, reviewed every change in a pull request, and kept a running list of concepts to review.",
             },
         ],
         nextTime:
