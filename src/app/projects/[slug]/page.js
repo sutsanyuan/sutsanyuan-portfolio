@@ -129,6 +129,20 @@ export default async function CaseStudyPage({ params }) {
                             </li>
                         ))}
                     </ul>
+                    {/* Figma 設計稿和上線畫面並排 */}
+                    <figure className="space-y-2">
+                        <Image
+                            src={study.research.comparison.src}
+                            alt={study.research.comparison.alt}
+                            width={study.research.comparison.width}
+                            height={study.research.comparison.height}
+                            sizes="(min-width: 768px) 768px, 100vw"
+                            className="w-full rounded-xl border border-gray-200"
+                        />
+                        <figcaption className="text-sm text-gray-500">
+                            {study.research.comparison.caption}
+                        </figcaption>
+                    </figure>
                 </section>
             )}
             {/* ===== Key Features ===== */}

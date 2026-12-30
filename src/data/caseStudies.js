@@ -74,6 +74,14 @@ export const caseStudies = {
                     build: "Dish cards show the name and key ingredients, no recipe steps.",
                 },
             ],
+            comparison: {
+                src: "/images/case-studies/meowidea/figma-vs-live.png",
+                alt: "The home screen in Figma next to the same screen in the live app",
+                width: 1380,
+                height: 1358,
+                caption:
+                    "The home screen in Figma and in the live app. Colors come from Figma variables, mapped into Tailwind tokens.",
+            },
         },
 
         features: [
